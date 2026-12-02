@@ -125,6 +125,18 @@ jobs:
           code=$?
           set -e
           test "$code" = "1"
+      - name: README demo asset still matches a live run
+        # The asset under the README title is rendered from the two commands above, so it
+        # is a picture of this tree's behavior rather than a screenshot somebody took once.
+        # Rendered twice and compared both ways: the two renders against each other, which
+        # is the double-run determinism rule applied to the asset itself, and the fresh
+        # render against the committed copy, so a stale picture fails here instead of
+        # misleading a reader.
+        run: |
+          python3 scripts/render-readme-demo.py --out "$RUNNER_TEMP/demo-a.svg"
+          python3 scripts/render-readme-demo.py --out "$RUNNER_TEMP/demo-b.svg"
+          cmp "$RUNNER_TEMP/demo-a.svg" "$RUNNER_TEMP/demo-b.svg"
+          cmp "$RUNNER_TEMP/demo-a.svg" docs/assets/readme-demo.svg
 
   released-cli-action-dogfood:
     # This validates the current Action wrapper against its checksum-pinned public

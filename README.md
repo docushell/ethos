@@ -7,6 +7,12 @@
 Citation checking you can re-run.<br>
 Same source, same claim, same config, same answer — byte for byte.
 
+<img src="docs/assets/readme-demo.svg" width="720"
+  alt="ethos verify catching a fabricated citation, then passing a grounded one against the same source">
+
+<sub>Real output from the quick start below. Regenerated from a live run and
+byte-compared in CI, so it cannot drift from the behavior it shows.</sub>
+
 [![ci](https://github.com/docushell/ethos/actions/workflows/ci.yml/badge.svg)](https://github.com/docushell/ethos/actions/workflows/ci.yml)
 [![determinism](https://github.com/docushell/ethos/actions/workflows/determinism.yml/badge.svg)](https://github.com/docushell/ethos/actions/workflows/determinism.yml)
 [![bench](https://github.com/docushell/ethos/actions/workflows/bench.yml/badge.svg)](https://github.com/docushell/ethos/actions/workflows/bench.yml)

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  Source for docs/assets/social-preview.png, the GitHub repository social preview
+  (Settings -> General -> Social preview). GitHub wants a raster upload, so the PNG is the
+  artifact and this file is how it is reproduced.
+
+  Every line of copy here is existing approved README wording, not new public claims:
+  the title sentence is the README H1 subtitle, the determinism line is the masthead's
+  second line, and the footer is the README's own "Apache-2.0. Runs locally. No account,
+  no API key, no network."
+
+  Regenerate (rendered at 2x, then downsampled to the 1280x640 GitHub expects):
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --disable-gpu --hide-scrollbars \
+      --force-device-scale-factor=2 --window-size=1280,640 \
+      --user-data-dir="$(mktemp -d)" \
+      --screenshot=docs/assets/social-preview.png \
+      docs/assets/social-preview.html
+    sips -z 640 1280 docs/assets/social-preview.png
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* A quiet suggestion of the terminal panel in the README, kept well clear of the text. */
+  .glow {
+    position: absolute;
+    right: -200px;
+    top: -200px;
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(126, 231, 135, 0.10) 0%, rgba(13, 17, 23, 0) 70%);
+  }
+  .rule { width: 72px; height: 6px; background: #7ee787; border-radius: 3px; }
+  h1 {
+    font-size: 108px;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: #ffffff;
+    font-weight: 700;
+    margin: 32px 0 28px;
+  }
+  .lede {
+    font-size: 36px;
+    line-height: 1.32;
+    color: #e6edf3;
+    font-weight: 400;
+    max-width: 1000px;
+  }
+  .determinism {
+    font-size: 25px;
+    line-height: 1.4;
+    color: #8b949e;
+    margin-top: 26px;
+  }
+  footer {
+    position: absolute;
+    left: 96px;
+    bottom: 54px;
+    font-size: 21px;
+    color: #6e7681;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="rule"></div>
+  <h1>Ethos</h1>
+  <p class="lede">Checks whether an AI&rsquo;s claims about a document<br>are actually in the document.</p>
+  <p class="determinism">Same source, same claim, same config, same answer &mdash; byte for byte.</p>
+  <footer>Apache-2.0 &nbsp;·&nbsp; Runs locally &nbsp;·&nbsp; No account, no API key, no network</footer>
+</body>
+</html>
