@@ -2,6 +2,63 @@
 
 ## Unreleased
 
+### The README shows the tool running, and shared links stop showing a bare repo
+
+- `README.md` gains a terminal asset directly under the masthead lines:
+  `docs/assets/readme-demo.svg`. Nothing in this tree showed what Ethos does before a reader
+  installed it — the header carried 13 badges and no output. The asset sits between the
+  masthead and the badge rows, so the order a first-time reader meets is name, what it does,
+  evidence that it does it, then provenance.
+
+- The asset is not a screenshot somebody took once. `scripts/render-readme-demo.py` runs the
+  two commands the quick start already publishes, asserts the exit codes that section
+  documents (`1` for the fabricated citation set, `0` for the grounded one), pipes real stdout
+  through the `jq` filter it displays, and draws the captured lines. Every character in the
+  terminal body is bytes the CLI emitted in this tree. The displayed command is the executed
+  command, so a reader can paste it and get the pictured lines.
+
+- The asset obeys the determinism rule it illustrates: no timestamps, no generated ids, no
+  measured values, geometry derived only from the captured text. The `dogfood` job renders it
+  twice, compares the two renders against each other — the double-run rule applied to the
+  asset itself — and compares a fresh render against the committed copy. A picture that drifts
+  from the behavior now fails CI instead of misleading a reader.
+
+- `docs/assets/social-preview.png` (1280x640) and its `social-preview.html` source replace the
+  default GitHub preview on shared links. GitHub does not read this file from the tree: a
+  maintainer uploads the PNG under Settings, General, Social preview. The committed pair exists
+  so the upload is reproducible and reviewable, not to be served.
+
+- No claim string moved. All 17 approved README boundary claims, the version-pinned install
+  commands and the phrases `test_public_surface_posture.py` asserts are untouched; the change is
+  an insertion, not a rewrite. The social preview copy is approved README wording verbatim — the
+  H1 subtitle, the masthead determinism line, and `Apache-2.0. Runs locally. No account, no API
+  key, no network.` `make light-check` is green.
+
+- What this deliberately does not do: claim the picture is a benchmark. It shows two fixture
+  verdicts and their exit codes, which is what the quick start already promises, and carries no
+  speed, footprint, parser-quality or comparison framing. The asset's determinism is a property
+  of the renderer, not new evidence for the product's determinism, which `determinism.yml` owns.
+
+- New public wording is the caption under the image and the image `alt` text. Both describe
+  mechanism rather than performance. New README prose is still new public wording, so it is
+  flagged for the approval lane rather than presented as approved.
+
+- Review on the pull request caught two defects on this branch, neither of them visible in the
+  committed asset. `resolve_binary` validated the candidate binary with `Path.is_file()`, which
+  resolves against the caller's working directory, then handed the unresolved string to a
+  subprocess running with `cwd=ROOT`. A relative `--bin` passed validation and then failed to
+  execute. The default candidate is absolute, which is why CI and the committed asset were
+  unaffected. The path is resolved once, before validation, so the file checked is the file run.
+
+- The social preview footer was `#6e7681` on `#0d1117`: a measured 4.12:1 against the 4.5:1 WCAG
+  AA floor, and 21px normal weight does not reach the 24px large-text exemption. It now uses
+  `#8b949e`, the dim tone the demo asset already carries, measured at 6.15:1. The PNG is
+  regenerated from the corrected source.
+
+- boundary-exception: `.github/workflows/ci.yml` gains one step inside the existing `dogfood`
+  job. It adds no job, no trigger, no matrix leg and no publication path, and it runs the two
+  commands that job already runs before byte-comparing the rendered asset.
+
 ### README gains the ethos-parser pairing, and the header matches it
 
 - `README.md` adopts the centered header, grouped badge rows and navigation line that
