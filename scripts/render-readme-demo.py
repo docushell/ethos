@@ -94,7 +94,9 @@ def fail(message: str) -> None:
 
 def resolve_binary(explicit: str | None) -> str:
     candidate = explicit or os.environ.get("ETHOS_BIN") or str(ROOT / "target/debug/ethos")
-    path = Path(candidate)
+    # Resolved before returning: run_case executes with cwd=ROOT, so a relative candidate
+    # would be validated against the caller's directory and then executed against ROOT.
+    path = Path(candidate).resolve()
     if not path.is_file():
         fail(f"ethos binary not found at {candidate}; run: cargo build --locked -p ethos-cli")
     return str(path)

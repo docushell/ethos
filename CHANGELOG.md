@@ -43,6 +43,18 @@
   mechanism rather than performance. New README prose is still new public wording, so it is
   flagged for the approval lane rather than presented as approved.
 
+- Review on the pull request caught two defects on this branch, neither of them visible in the
+  committed asset. `resolve_binary` validated the candidate binary with `Path.is_file()`, which
+  resolves against the caller's working directory, then handed the unresolved string to a
+  subprocess running with `cwd=ROOT`. A relative `--bin` passed validation and then failed to
+  execute. The default candidate is absolute, which is why CI and the committed asset were
+  unaffected. The path is resolved once, before validation, so the file checked is the file run.
+
+- The social preview footer was `#6e7681` on `#0d1117`: a measured 4.12:1 against the 4.5:1 WCAG
+  AA floor, and 21px normal weight does not reach the 24px large-text exemption. It now uses
+  `#8b949e`, the dim tone the demo asset already carries, measured at 6.15:1. The PNG is
+  regenerated from the corrected source.
+
 - boundary-exception: `.github/workflows/ci.yml` gains one step inside the existing `dogfood`
   job. It adds no job, no trigger, no matrix leg and no publication path, and it runs the two
   commands that job already runs before byte-comparing the rendered asset.

@@ -72,7 +72,9 @@
     left: 96px;
     bottom: 54px;
     font-size: 21px;
-    color: #6e7681;
+    /* 6.15:1 on #0d1117. 21px normal weight is not WCAG large text, so AA wants 4.5:1
+       and the previous #6e7681 gave 4.12:1. Same dim tone the README demo asset uses. */
+    color: #8b949e;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 </style>
